@@ -38,6 +38,10 @@ export class MerchantGroup {
     this.deleteSuccessToast = page.getByText("تم حذف 1 مجموعة بنجاح");
     this.createSuccessToast = page.getByText("تم إنشاء المجموعة بنجاح");
     this.editSuccessToast = page.getByText("تم تحديث المجموعة بنجاح");
+    // inline validation
+    this.dublicateValidation = page.getByText(
+      `مجموعة التاجر بالاسم "${name}" موجودة بالفعل`,
+    );
   }
 
   async gotoMerchantGroupPage() {

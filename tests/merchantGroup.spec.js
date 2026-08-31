@@ -39,3 +39,19 @@ test("delete empty merchant group", async ({ merchantGroup }) => {
   await merchantGroup.deleteEmptyMerchantGroup();
   await expect(merchantGroup.deleteSuccessToast).toBeVisible();
 });
+test("creating merchant group with duplicate name", async ({
+  merchantGroup,
+  page,
+}) => {
+  const name = generateUniqueName();
+
+  await merchantGroup.gotoMerchantGroupPage();
+  await merchantGroup.createNewMerchantGroup({ name });
+  await expect(merchantGroup.createSuccessToast).toBeVisible();
+  await merchantGroup.createNewMerchantGroup({ name });
+  //or
+  // const name = merchantGroupData.searchName;
+  // await merchantGroup.gotoMerchantGroupPage();
+  // await merchantGroup.createNewMerchantGroup({name});
+  await expect(merchantGroup.dublicateValidation).toBeVisible();
+});
